@@ -1,7 +1,12 @@
 ---
 # defaults file for butane
-butane_ver: 0.23.0
-butane_mirror: https://github.com/coreos/butane/releases/download
+butane_ver: 2.28.0
+# butane was merged into coreos/ignition: butane <= 0.29.0 was released from
+# coreos/butane, butane >= 2.27.0 is released from coreos/ignition
+butane_mirror: >-
+  https://github.com/coreos/{{
+  'ignition' if butane_ver is version('2.0.0', '>=') else 'butane'
+  }}/releases/download
 butane_os_map:
   Linux: unknown-linux-gnu
   Darwin: apple-darwin
@@ -154,3 +159,138 @@ butane_checksums:
     x86_64-pc-windows-gnu: sha256:c83cd8bd53090a810c24ecaaa3d9a4e15225484e79197593fa03a26efdc63d95
     # https://github.com/coreos/butane/releases/download/v0.23.0/butane-x86_64-unknown-linux-gnu
     x86_64-unknown-linux-gnu: sha256:5833ce9f9c2932d9b02bc05821ffb6927d1e896a524c8dd53a4c9d2d90c47e2c
+  '0.24.0':
+    # https://github.com/coreos/butane/releases/download/v0.24.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:869ca096b16820cd731b29a29aeccb811ac80e30871963a0b6cca614ef0e180a
+    # https://github.com/coreos/butane/releases/download/v0.24.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:d8cc6b80ca644d6986e507f30401b5504ea301df190e3ca2c41510e95d887b93
+    # https://github.com/coreos/butane/releases/download/v0.24.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:16eb7b8a3a0f624dfe07c64da2f3764ab7961594a2505cadc1e92a009a6bd9b6
+    # https://github.com/coreos/butane/releases/download/v0.24.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:9dbd93e06e3003d2b0d6255b5250e1789fb2b7dce657fd3c635d63dda188492e
+    # https://github.com/coreos/butane/releases/download/v0.24.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:1be8f2c422920881774808da4ba74e29394771764bfc15d9215631157da44c67
+    # https://github.com/coreos/butane/releases/download/v0.24.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:48ef3ca442ac5b4e2d2ddf940969edaec644a84783ee87abe73abf07464df717
+    # https://github.com/coreos/butane/releases/download/v0.24.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:73946ac4b15b9f6b53bc30a196201ebc251000b120ff71eb9ac5324548d9f51d
+  '0.25.0':
+    # https://github.com/coreos/butane/releases/download/v0.25.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:1e6e69018f50808b1d033f54d96b541e0922fc6e2c875794f0000bbc2513af45
+    # https://github.com/coreos/butane/releases/download/v0.25.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:9da6f29a8da6e3bd6098d2f20d85a0e131ae429f77eff13951e4a5fc074533bc
+    # https://github.com/coreos/butane/releases/download/v0.25.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:482a3acbf07227fcb42a4e069ad31734dd3871192df9cebc8a060a01d734eaee
+    # https://github.com/coreos/butane/releases/download/v0.25.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:825e37969e9a1a504ad333fcc3040cabe28d15bcd7a7779e429aaea1d88fdb85
+    # https://github.com/coreos/butane/releases/download/v0.25.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:2e61da30f33900acf0be9f1d1d365597087d9a1d20e8420048dbae5e605a0f61
+    # https://github.com/coreos/butane/releases/download/v0.25.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:394b05696d605f8fe2c144be2f4639e2e8d0842bf15b6f0ee99c812bd62098bd
+    # https://github.com/coreos/butane/releases/download/v0.25.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:f5ee807b946225e27f3b4707819a2c871de673fed997798e1b67b928ec6c5dcc
+  '0.25.1':
+    # https://github.com/coreos/butane/releases/download/v0.25.1/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:ad356336d32cb4559280667f3b20420eab67022f84693de24909214493683fb5
+    # https://github.com/coreos/butane/releases/download/v0.25.1/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:9e6811720ced6a3655ba16d9cd933f768d04e412de47accaecd1e584bb5bc79e
+    # https://github.com/coreos/butane/releases/download/v0.25.1/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:26ac37a1f2b8e8b60bf630e88fe8069ec649eb60fda34c63316c1c1fa74e23df
+    # https://github.com/coreos/butane/releases/download/v0.25.1/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:cc517ac461c849d8dcf51b178b843d91c2db19e775335d801e983e0b922d308c
+    # https://github.com/coreos/butane/releases/download/v0.25.1/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:01e96ef6d17e71733badca99852a9d0844e9a17f83822b261f5621c152b8d932
+    # https://github.com/coreos/butane/releases/download/v0.25.1/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:e58ff06f02362e604866a25785d2fcb24df7740ce8868e49c4a858ae81f7cf08
+    # https://github.com/coreos/butane/releases/download/v0.25.1/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:c9bf44bed655215384fca24c3ebf2b547965d9c522cf959e735201c5f97ea467
+  '0.26.0':
+    # https://github.com/coreos/butane/releases/download/v0.26.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:cc3e7cba8f1f6afce21dc4365c0e3387559cbd8a061389b4f93319de1d2ff25c
+    # https://github.com/coreos/butane/releases/download/v0.26.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:ab3712003b66fc27c76733975d1b761cd03752cf29e8bd753e8cae8be776107d
+    # https://github.com/coreos/butane/releases/download/v0.26.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:a0a76740757b74bc2334d6e9b05c0741c705d47581a86d4ad0cbe058daa25e8d
+    # https://github.com/coreos/butane/releases/download/v0.26.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:63770c63a5cde42794d60aa5ae4e56fd7cbdd2dc1f6c4ac7fa30426db1f606bd
+    # https://github.com/coreos/butane/releases/download/v0.26.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:d32b923e65c62340fdefb874956956bfb0f1fe93aac537f1cd8c1860df25fb39
+    # https://github.com/coreos/butane/releases/download/v0.26.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:261e3f1370f2467975d09d596094f2f6e8c78823ef63c4dddb37612adff0b670
+    # https://github.com/coreos/butane/releases/download/v0.26.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:ae8461f5b25738c65b24e811f9f5a616b231e24e0b6e8d58871ee3eb2a7abe38
+  '0.27.0':
+    # https://github.com/coreos/butane/releases/download/v0.27.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:a4cf10af89678e4e7bc5ab3f362ba747b317dd4288373860356679ade40b9743
+    # https://github.com/coreos/butane/releases/download/v0.27.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:6bd1a82d23ee2f4603601579d6e0eec5834d17ee92e4ac3de4dfdec778f12a0a
+    # https://github.com/coreos/butane/releases/download/v0.27.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:ef5045305c73ecf4dc8f8f138b5071fb250181559cbddc07d64437e44e57d39a
+    # https://github.com/coreos/butane/releases/download/v0.27.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:8470f15ad8e1be99b755a89e02ed6a7acc4028d415ed88e9a5466e007628e8c2
+    # https://github.com/coreos/butane/releases/download/v0.27.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:46f91d4e0f9f4b370d2ba175ee5f4480f4ba7ac2d0aaa8e08d04093dca604e0e
+    # https://github.com/coreos/butane/releases/download/v0.27.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:cb5f5de9f525da368c015d0386251d122d570fd702609bb0fcd2fd705430bf79
+    # https://github.com/coreos/butane/releases/download/v0.27.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:4691b2618e94e67bb5ad2d8954bb2a414f670b83e8a39b76faae42f3c1a879fe
+  '0.28.0':
+    # https://github.com/coreos/butane/releases/download/v0.28.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:9ecf7e2327510753bc614d4cec89ac58c465b9067c2eb1a2c8dd31cc00fdcca3
+    # https://github.com/coreos/butane/releases/download/v0.28.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:4c6d6dea689e7a4622eb3f48435819be2af48b9a62abecf282ae66d2444689a1
+    # https://github.com/coreos/butane/releases/download/v0.28.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:3cca6c6d5a58e9922cd6e825ce437ab181c0d56af29cd99c4ae287472e4be98f
+    # https://github.com/coreos/butane/releases/download/v0.28.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:f0eba25bd7d38ddcffc17a518fa3f94152937cb08fe4a0c2b21fb8aaad668728
+    # https://github.com/coreos/butane/releases/download/v0.28.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:6760b52f4b01f7339f43b110655953801eead9e14d743ed67b03bb5b59a7a6fe
+    # https://github.com/coreos/butane/releases/download/v0.28.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:2e1679624d45d7be1636c0104cac536215f9a8426fa94ecf2e3b778d521df20a
+    # https://github.com/coreos/butane/releases/download/v0.28.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:fa86c68df30eadfdfe115a204c269931d5b0615f245e05299c8531d0ae2e55d3
+  '0.29.0':
+    # https://github.com/coreos/butane/releases/download/v0.29.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:9d27a4093e4908d6a66b3996ccf4aaf2ea6123972809c4d47dc1b14ac05d8417
+    # https://github.com/coreos/butane/releases/download/v0.29.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:12c1d78eeffc72dab9c8383d9b79d7d6e6e0d6ec6fe8f19eaf93d9e13eef286f
+    # https://github.com/coreos/butane/releases/download/v0.29.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:debcd5c4afd8517a19b4119f4eb77b1241d97c6cdb0d8a6fe87746ca502f5fef
+    # https://github.com/coreos/butane/releases/download/v0.29.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:0d193620747f1c7240ee809fc2abce1b9dc281f2473bfee82ca50e9e1544d87c
+    # https://github.com/coreos/butane/releases/download/v0.29.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:89a66e40058cdaa9ba5f2fbbdc1af91812ba0f321f29f99e589fa445bd51226c
+    # https://github.com/coreos/butane/releases/download/v0.29.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:b4966a4c4dbe4dd66de3ab593f557c8030c8a0b945285d83ae7930e72b05a678
+    # https://github.com/coreos/butane/releases/download/v0.29.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:53a20d820fbaa7fda4f1afd1814974badc8e448db4c151d3f1ba005dc29bc4c9
+  '2.27.0':
+    # https://github.com/coreos/ignition/releases/download/v2.27.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:5bdfe3a6b93556f33af4fe93473974d13be60eb15316bf7f7c3cf9c5f30b1c6d
+    # https://github.com/coreos/ignition/releases/download/v2.27.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:6e3f4f0ebaec09d25ef6c60232caea4640c3045a3da66c4e5037bca5f55307a1
+    # https://github.com/coreos/ignition/releases/download/v2.27.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:91a1286d96b5be33d0c50bf88aac0ed8fd11c566cd7d631a3b62710b7bb23d6a
+    # https://github.com/coreos/ignition/releases/download/v2.27.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:e958da3a7682ff46299946f0a4a3e6fbbb3e6083307b0cdc2736b0598d1cab9f
+    # https://github.com/coreos/ignition/releases/download/v2.27.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:51a2472ff71a5cd5f2a2720eea8f99931590a0a8f079667dd7694b1a42c8c83b
+    # https://github.com/coreos/ignition/releases/download/v2.27.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:e990c186e321c25e748830a776800d8fc38e3b1981208a412541c1a8c870151e
+    # https://github.com/coreos/ignition/releases/download/v2.27.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:7425b9a937766d92747bb377cf3ba65d8725c16495f066a15f5ff98f278d7020
+  '2.28.0':
+    # https://github.com/coreos/ignition/releases/download/v2.28.0/butane-aarch64-apple-darwin
+    aarch64-apple-darwin: sha256:c8bfd852152f62cb1dbe6456d90920881f85527dfd4d1426c94d9b7fce914508
+    # https://github.com/coreos/ignition/releases/download/v2.28.0/butane-aarch64-unknown-linux-gnu
+    aarch64-unknown-linux-gnu: sha256:c79279674854c209de57f94716ae335a39ac08e01ca1ecbf2fce2c2241af4522
+    # https://github.com/coreos/ignition/releases/download/v2.28.0/butane-ppc64le-unknown-linux-gnu
+    ppc64le-unknown-linux-gnu: sha256:9be24a361a7e14567df807f8dc62c1cd121aa242853fa8f4c7e4ec11a4269319
+    # https://github.com/coreos/ignition/releases/download/v2.28.0/butane-s390x-unknown-linux-gnu
+    s390x-unknown-linux-gnu: sha256:11f15fef44d4b6379147b6d8a8ceab11117ae3c1f02991a9590a2108495f42f1
+    # https://github.com/coreos/ignition/releases/download/v2.28.0/butane-x86_64-apple-darwin
+    x86_64-apple-darwin: sha256:4647776f4eae53d904caa759834d3201bd8dc608fe83d02638d36ff7098c82f3
+    # https://github.com/coreos/ignition/releases/download/v2.28.0/butane-x86_64-pc-windows-gnu.exe
+    x86_64-pc-windows-gnu: sha256:7a65d2a8db11d33d3369f674c7ec002b8cd9d0b7a03276c73ec848263a73d99d
+    # https://github.com/coreos/ignition/releases/download/v2.28.0/butane-x86_64-unknown-linux-gnu
+    x86_64-unknown-linux-gnu: sha256:5540b1673ff67fd00ad3974dea666ef0f104ffd761b6670e8ca1bb9edad22b2c
